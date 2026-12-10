@@ -1,0 +1,77 @@
+test_archive (test_database.Tests.test_archive) ... ok
+test_backup (test_database.Tests.test_backup) ... ok
+test_client (test_database.Tests.test_client) ... ok
+test_import_does_not_touch_original (test_database.Tests.test_import_does_not_touch_original) ... <frozen importlib._bootstrap_external>:511: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f56087aab60>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_invalid_qty (test_database.Tests.test_invalid_qty) ... ok
+test_no_overwrite_import (test_database.Tests.test_no_overwrite_import) ... ok
+test_overdraw_rollback (test_database.Tests.test_overdraw_rollback) ... ok
+test_parts (test_database.Tests.test_parts) ... ok
+test_reject_wrong_database (test_database.Tests.test_reject_wrong_database) ... ok
+test_save_and_search (test_database.Tests.test_save_and_search) ... ok
+test_schema (test_database.Tests.test_schema) ... ok
+test_status_history (test_database.Tests.test_status_history) ... ok
+test_templates_have_embedded_css_and_no_external_resources (test_stage3.OfflineTemplateTests.test_templates_have_embedded_css_and_no_external_resources) ... ok
+test_all_four_templates (test_stage3.Stage3Tests.test_all_four_templates) ... ok
+test_config_roundtrip (test_stage3.Stage3Tests.test_config_roundtrip) ... ok
+test_decimal_amount_and_no_second_discount (test_stage3.Stage3Tests.test_decimal_amount_and_no_second_discount) ... ok
+test_default_config (test_stage3.Stage3Tests.test_default_config) ... ok
+test_html_escape (test_stage3.Stage3Tests.test_html_escape) ... ok
+test_invalid_config (test_stage3.Stage3Tests.test_invalid_config) ... ok
+test_invalid_money_rejected (test_stage3.Stage3Tests.test_invalid_money_rejected) ... ok
+test_linked_client (test_stage3.Stage3Tests.test_linked_client) ... ok
+test_missing_client_fallback (test_stage3.Stage3Tests.test_missing_client_fallback) ... ok
+test_missing_saved_database_not_created (test_stage3.Stage3Tests.test_missing_saved_database_not_created) ... ok
+test_print_is_read_only (test_stage3.Stage3Tests.test_print_is_read_only) ... ok
+test_unknown_kind (test_stage3.Stage3Tests.test_unknown_kind) ... ok
+test_user_text_not_treated_as_template (test_stage3.Stage3Tests.test_user_text_not_treated_as_template) ... ok
+test_add_and_read (test_stage4.Stage4Tests.test_add_and_read) ... ok
+test_archive_prevents_add_delete (test_stage4.Stage4Tests.test_archive_prevents_add_delete) ... ok
+test_archive_restore_preserves_photo_and_history (test_stage4.Stage4Tests.test_archive_restore_preserves_photo_and_history) ... ok
+test_archived_search_filter (test_stage4.Stage4Tests.test_archived_search_filter) ... ok
+test_backup_includes_photos (test_stage4.Stage4Tests.test_backup_includes_photos) ... ok
+test_different_orders (test_stage4.Stage4Tests.test_different_orders) ... ok
+test_duplicate_rejected (test_stage4.Stage4Tests.test_duplicate_rejected) ... ok
+test_empty_file (test_stage4.Stage4Tests.test_empty_file) ... ok
+test_export_database_guard (test_stage4.Stage4Tests.test_export_database_guard) ... ok
+test_export_exact_and_no_overwrite (test_stage4.Stage4Tests.test_export_exact_and_no_overwrite) ... ok
+test_import_includes_photos_and_source_unchanged (test_stage4.Stage4Tests.test_import_includes_photos_and_source_unchanged) ... ok
+test_integrity (test_stage4.Stage4Tests.test_integrity) ... ok
+test_limit (test_stage4.Stage4Tests.test_limit) ... ok
+test_other_order_access_rejected (test_stage4.Stage4Tests.test_other_order_access_rejected) ... ok
+test_remove_and_history (test_stage4.Stage4Tests.test_remove_and_history) ... ok
+test_reopen_migration_idempotent (test_stage4.Stage4Tests.test_reopen_migration_idempotent) ... ok
+test_signature_not_extension (test_stage4.Stage4Tests.test_signature_not_extension) ... ok
+test_source_can_be_removed (test_stage4.Stage4Tests.test_source_can_be_removed) ... ok
+test_supported_signatures (test_stage4.Stage4Tests.test_supported_signatures) ... ok
+test_transaction_rollback_on_audit_failure (test_stage4.Stage4Tests.test_transaction_rollback_on_audit_failure) ... ok
+test_unknown_order (test_stage4.Stage4Tests.test_unknown_order) ... ok
+test_wrong_signature (test_stage4.Stage4Tests.test_wrong_signature) ... ok
+test_archived_lookup (test_stage5.BarcodeTests.test_archived_lookup) ... ok
+test_assign (test_stage5.BarcodeTests.test_assign) ... ok
+test_audit_written (test_stage5.BarcodeTests.test_audit_written) ... ok
+test_backup_and_import (test_stage5.BarcodeTests.test_backup_and_import) ... ok
+test_collision (test_stage5.BarcodeTests.test_collision) ... ok
+test_duplicate_detection (test_stage5.BarcodeTests.test_duplicate_detection) ... ok
+test_existing_preserved (test_stage5.BarcodeTests.test_existing_preserved) ... ok
+test_find_missing (test_stage5.BarcodeTests.test_find_missing) ... ok
+test_idempotent (test_stage5.BarcodeTests.test_idempotent) ... ok
+test_invalid_inputs (test_stage5.BarcodeTests.test_invalid_inputs) ... ok
+test_invalid_legacy_not_overwritten (test_stage5.BarcodeTests.test_invalid_legacy_not_overwritten) ... ok
+test_known_checksum (test_stage5.BarcodeTests.test_known_checksum) ... ok
+test_label_private_and_escaped (test_stage5.BarcodeTests.test_label_private_and_escaped) ... ok
+test_lookup_exact (test_stage5.BarcodeTests.test_lookup_exact) ... ok
+test_max_length (test_stage5.BarcodeTests.test_max_length) ... ok
+test_missing_order (test_stage5.BarcodeTests.test_missing_order) ... ok
+test_numeric_checksum (test_stage5.BarcodeTests.test_numeric_checksum) ... ok
+test_pattern_widths (test_stage5.BarcodeTests.test_pattern_widths) ... ok
+test_printable_ascii (test_stage5.BarcodeTests.test_printable_ascii) ... ok
+test_rollback (test_stage5.BarcodeTests.test_rollback) ... ok
+test_svg_escaping (test_stage5.BarcodeTests.test_svg_escaping) ... ok
+test_svg_parse (test_stage5.BarcodeTests.test_svg_parse) ... ok
+
+----------------------------------------------------------------------
+Ran 70 tests in 1.260s
+
+OK

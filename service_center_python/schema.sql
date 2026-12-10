@@ -1,0 +1,8 @@
+CREATE TABLE Catalog (id INTEGER PRIMARY KEY AUTOINCREMENT, Data_priema TEXT, Data_vidachi TEXT, Data_predoplaty TEXT, surname TEXT,phone TEXT, AboutUs TEXT, WhatRemont TEXT, brand TEXT, model TEXT, SerialNumber TEXT, sostoyanie TEXT, komplektonst TEXT, polomka TEXT,kommentarij  TEXT, predvaritelnaya_stoimost TEXT, Predoplata TEXT, Zatrati TEXT, okonchatelnaya_stoimost_remonta TEXT,Skidka TEXT, Status_remonta TEXT,master TEXT, vipolnenie_raboti TEXT,Garanty TEXT, wait_zakaz TEXT,Adress TEXT, Image_key TEXT, AdressSC TEXT, DeviceColour TEXT, ClientId TEXT, Barcode TEXT, Deleted);
+CREATE TABLE Stock (id INTEGER PRIMARY KEY AUTOINCREMENT, Naimenovanie TEXT, Kategoriya TEXT, Podkategoriya TEXT, Colour TEXT, Brand TEXT, Model TEXT,CountOf TEXT, Price TEXT, Napominanie TEXT, Photo TEXT, Primechanie TEXT, Photo2 TEXT, Photo3 TEXT);
+CREATE TABLE StockMap (id INTEGER PRIMARY KEY AUTOINCREMENT, clientId TEXT,ZIPId TEXT ,countOfZIP TEXT, priceOfZIP TEXT);
+CREATE TABLE HistoryBD(id INTEGER PRIMARY KEY AUTOINCREMENT, WHO TEXT, WHAT TEXT, FULLWHAT TEXT, DATA TEXT, IDINCATALOG TEXT);
+CREATE TABLE GroupDostup(id INTEGER PRIMARY KEY AUTOINCREMENT, grName TEXT, delZapis TEXT, addZapis  TEXT, saveZapis TEXT, graf TEXT, sms TEXT, stock TEXT, clients TEXT, stockAdd TEXT, stockDel TEXT, stockEdit TEXT, clientAdd TEXT, clientDel TEXT, clientConcat TEXT, settings TEXT, dates TEXT, editDates TEXT);
+CREATE TABLE ClientsMap (id INTEGER PRIMARY KEY AUTOINCREMENT, FIO TEXT, Phone TEXT, Adress Text, Primechanie TEXT, Blist TEXT ,date TEXT, aboutUs TEXT);
+CREATE TABLE Users(id INTEGER PRIMARY KEY AUTOINCREMENT, type TEXT, name TEXT, id_gruppi_dostupa, user_pwd TEXT);
+CREATE TABLE StatesMap (id INTEGER PRIMARY KEY AUTOINCREMENT, clientId TEXT, State TEXT ,date TEXT);

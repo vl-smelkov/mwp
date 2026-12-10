@@ -1,0 +1,169 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title></title>
+    <style>table {
+    width: 100%; /* Ширина таблицы */
+    border-collapse: collapse; /* Отображать только одинарные линии */
+}
+th {
+    text-align: left; /* Выравнивание по левому краю */
+    background: #ccc; /* Цвет фона ячеек */
+    padding: 5px; /* Поля вокруг содержимого ячеек */
+    border: 1px solid black; /* Граница вокруг ячеек */
+}
+td {
+    padding: 5px; /* Поля вокруг содержимого ячеек */
+    border: 1px solid black; /* Граница вокруг ячеек */
+}
+.HeadM {
+    text-align: center;
+}
+
+#UrDannie {
+    border-top: 1px solid black;
+    text-allign: top;
+
+    font-size: small;
+}
+#UrDannie1 {
+    border-top: 1px solid black;
+    text-allign: top;
+
+    font-size: small;
+}
+.NoBo {
+    border: none;
+}
+#ServiceName {
+font-family: Geneva, Arial, Helvetica, sans-serif;
+    font-size: 20pt;
+}
+#ServiceName1 {
+font-family: Geneva, Arial, Helvetica, sans-serif;
+    font-size: 20pt;
+}
+#phone{
+    font-size: 15pt;
+    text-align: right;
+}
+#barcode{
+    font-size: 15pt;
+    text-align: right;
+}
+#phone1{
+    font-size: 15pt;
+    text-align: right;
+}
+#barcode1{
+    font-size: 15pt;
+    text-align: right;
+}
+.Nazvanie {
+    width: 20% !important;
+    text-align: right;
+}
+#pageEnd{
+    page-break-after: always;
+}
+.TextRight{
+    text-align: right;
+    width: 30%;
+}
+.smallText{
+    font-size: 8pt;
+}
+</style>
+<style>@page{size:A4;margin:10mm} @media print{.print-toolbar{display:none}} .print-toolbar{padding:10px;font:14px Arial}</style></head>
+<body><div class="print-toolbar"><button onclick="window.print()">Печать / сохранить PDF</button> Проверьте реквизиты и данные перед печатью.</div>
+<body>
+<table class="NoBo">
+    <tr class="NoBo">
+        <td class="NoBo" rowspan="2" width="50px"> </td>
+        <td class="NoBo" id="ServiceName">FIRMNAMEPRINT</td>
+        <td class="NoBo" width="30%"  id ="phone">FIRMTELPRINT</td>
+    </tr>
+    <tr class="NoBo">
+        <td class="NoBo" id = "Dannie">DANNIEOFIRMEPRINT</td>
+        <td class="NoBo" width="30%"  id ="barcode"></td>
+    </tr>
+</table>
+<div id ="UrDannie">
+    URDANNIEPRINT
+</div>
+&nbsp;
+&nbsp;
+&nbsp;
+<table>
+    <tr><th class="HeadM">Акт выполненных по гарантии работ</th></tr>
+</table>
+&nbsp;
+<table border="1">
+    <tr><th class="Nazvanie">Номер заказа</th><th>NUMZAKAZPRINT</th></tr>
+    <tr><td class="Nazvanie">ФИО клиента</td><td>FIOPRINT</td></tr>
+    <tr><td class="Nazvanie" >Телефон клиента</td><td>PHONEPRINT</td></tr>
+    <tr><td class="Nazvanie" >Устройство</td><td>TYPEUSTRPRINT</td></tr>
+    <tr><td class="Nazvanie" >Комплектность</td><td>KOMPLEKTNOSTPRINT</td></tr>
+    <tr><td class="Nazvanie" >Серийный номер</td><td>SERIALNPIRNT</td></tr>
+    <tr><td class="Nazvanie" >Дата выдачи</td><td>DATAVIDACHIPRINT</td></tr>
+</table>
+<table>
+    <tr><th class="HeadM" colspan="2">Выполненные работы</th></tr>
+    <tr><td id="VipRabotLeftText" rowspan="2">VIPRABOTPRINT</td><td class="TextRight"></td></tr>
+    <tr><td class="TextRight"></td></tr>
+    <tr><th class="HeadM" colspan="2" align="center">Гарантия</th></tr>
+    <tr><td colspan="2" class="smallText"id = "Dogovor">DOGOVORVIDACHAPRINT</td></tr>
+</table>
+
+
+<table id="pageEnd" border="none">
+    <tr><td width="50%">Подпись Заказчика</td><td width="50%">Подпись Исполнителя</td></tr>
+</table>
+
+<body>
+<table class="NoBo">
+    <tr class="NoBo">
+        <td class="NoBo" rowspan="2" width="50px"> </td>
+        <td class="NoBo" id="ServiceName1">FIRMNAMEPRINT</td>
+        <td class="NoBo" width="30%"  id ="phone1">FIRMTELPRINT</td>
+    </tr>
+    <tr class="NoBo">
+        <td class="NoBo" id = "Dannie1">DANNIEOFIRMEPRINT</td>
+        <td class="NoBo" width="30%"  id ="barcode1"></td>
+    </tr>
+</table>
+<div id ="UrDannie1">
+URDANNIEPRINT
+ </div>
+&nbsp;
+&nbsp;
+&nbsp;
+<table>
+    <tr><th class="HeadM">Акт выполненных по гарантии работ</th></tr>
+</table>
+&nbsp;
+<table border="1">
+    <tr><th class="Nazvanie">Номер заказа</th><th>NUMZAKAZPRINT</th></tr>
+    <tr><td class="Nazvanie">ФИО клиента</td><td>FIOPRINT</td></tr>
+    <tr><td class="Nazvanie" >Телефон клиента</td><td>PHONEPRINT</td></tr>
+    <tr><td class="Nazvanie" >Устройство</td><td>TYPEUSTRPRINT</td></tr>
+    <tr><td class="Nazvanie" >Комплектность</td><td>KOMPLEKTNOSTPRINT</td></tr>
+    <tr><td class="Nazvanie" >Серийный номер</td><td>SERIALNPIRNT</td></tr>
+    <tr><td class="Nazvanie" >Дата выдачи</td><td>DATAVIDACHIPRINT</td></tr>
+</table>
+<table>
+    <tr><th class="HeadM" colspan="2">Выполненные работы</th></tr>
+    <tr><td id="VipRabotLeftText" rowspan="2">VIPRABOTPRINT</td><td class="TextRight"></td></tr>
+    <tr><td class="TextRight"></td></tr>
+    <tr><th class="HeadM" colspan="2" align="center">Гарантия</th></tr>
+    <tr><td colspan="2" class="smallText"id = "Dogovor">DOGOVORVIDACHAPRINT</td></tr>
+</table>
+
+
+    <table  border="none">
+    <tr><td width="50%">Подпись Заказчика</td><td width="50%">Подпись Исполнителя</td></tr>
+</table>
+
+</body>
+</html>

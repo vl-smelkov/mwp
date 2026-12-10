@@ -4,6 +4,7 @@ from tkinter import ttk, messagebox
 from main import App, COLUMNS, LABELS, STATUSES, error
 from order_editor import OrderEditor
 from original_ui_model import ORDER_COLUMNS, STATUS_GROUPS, text, filter_orders, overdue_diagnostics
+from original_ui_widgets import ScreenshotTreeview, configure_styles, toolbar_button, status_button
 
 
 class OriginalUIApp(App):
@@ -18,15 +19,8 @@ class OriginalUIApp(App):
         self.minsize(1050, 600)
         self.path_label.pack_forget()
         self.tabs.pack_configure(padx=0, pady=0)
-        style = ttk.Style(self)
-        style.layout('Original.TNotebook.Tab', [])
-        style.configure('Original.TNotebook', borderwidth=0, tabmargins=0)
-        style.configure('Original.Treeview', rowheight=20, font=('Segoe UI', 9))
-        style.configure('Original.Treeview.Heading', font=('Segoe UI', 9))
-        style.map('Original.Treeview', background=[('selected', '#0078d7')],
-                  foreground=[('selected', 'white')])
         self.tabs.configure(style='Original.TNotebook')
-        self.footer.configure(padding=(3, 2))
+        self.footer.configure(padding=(3, 2), font=('Segoe UI', 9))
         for index in (1, 2):
             frame = self.nametowidget(self.tabs.tabs()[index])
             first = frame.winfo_children()[0]
@@ -35,10 +29,19 @@ class OriginalUIApp(App):
             ttk.Button(nav, text='← Заказы', command=lambda: self.tabs.select(0)).pack(side='left')
         self.tree.bind('<<TreeviewSelect>>', lambda event: self.update_footer())
         self.refresh()
+        if self.tk.call('tk', 'windowingsystem') == 'win32':
+            self.after_idle(self._maximize)
+
+    def _maximize(self):
+        try:
+            self.state('zoomed')
+        except tk.TclError:
+            pass
 
     def make_tab(self, table, title):
         if table != 'Catalog':
             return super().make_tab(table, title)
+        configure_styles(self)
         frame = ttk.Frame(self.tabs)
         self.tabs.add(frame, text=title)
         self.name_query = tk.StringVar()
@@ -49,10 +52,10 @@ class OriginalUIApp(App):
         self.count = 0
         top = ttk.Frame(frame)
         top.pack(fill='x')
-        self.button(top, '＋ Добавить', lambda: self.edit('Catalog'))
-        ttk.Label(top, text='ФИО:').pack(side='left', padx=(5, 3))
-        entry = tk.Entry(top, textvariable=self.name_query, width=21,
-                         background='#ffffe5', borderwidth=1)
+        self.button(top, 'Добавить', lambda: self.edit('Catalog'))
+        ttk.Label(top, text='ФИО:', font=('Segoe UI', 9)).pack(side='left', padx=(5, 3))
+        entry = tk.Entry(top, textvariable=self.name_query, width=19,
+                         font=('Segoe UI', 9), background='#ffffe5', borderwidth=1)
         entry.pack(side='left', padx=(0, 6), pady=2)
         entry.bind('<Return>', lambda event: self.refresh())
         self.button(top, 'Сброс поиска', self.reset_search)
@@ -70,12 +73,11 @@ class OriginalUIApp(App):
         bar = ttk.Frame(frame)
         bar.pack(fill='x')
         for label, aliases in STATUS_GROUPS:
-            ttk.Radiobutton(bar, text=label, value=label, variable=self.group,
-                            command=self.refresh, style='Toolbutton').pack(side='left', padx=1)
+            status_button(bar, label, self.group, self.refresh)
         box = ttk.Frame(frame)
         box.pack(fill='both', expand=True)
-        self.tree = ttk.Treeview(box, columns=[c[0] for c in ORDER_COLUMNS],
-                                show='headings', selectmode='browse', style='Original.Treeview')
+        self.tree = ScreenshotTreeview(box, columns=[c[0] for c in ORDER_COLUMNS],
+                                      show='headings', selectmode='browse', style='Original.Treeview')
         for key, label, width in ORDER_COLUMNS:
             self.tree.heading(key, text=label, command=lambda key=key: self.sort_by(key))
             self.tree.column(key, width=width, minwidth=35, stretch=False, anchor='w')
@@ -107,9 +109,7 @@ class OriginalUIApp(App):
 
     @staticmethod
     def button(parent, label, command):
-        button = ttk.Button(parent, text=label, command=command, padding=(4, 1))
-        button.pack(side='left', padx=1, pady=1)
-        return button
+        return toolbar_button(parent, label, command)
 
     def schedule_refresh(self, *args):
         if self._pending is not None:
@@ -195,6 +195,7 @@ class OriginalUIApp(App):
         row = self.tree.identify_row(event.y)
         if row:
             self.tree.selection_set(row)
+            self.tree.focus(row)
             self.edit('Catalog', int(row))
 
     def edit_selected(self):
